@@ -1,0 +1,4 @@
+/.tools/
+/02_Firmware/F407_Wave_Reference/build/
+/02_Firmware/F407_Wave_Reference/backups/
+__pycache__/

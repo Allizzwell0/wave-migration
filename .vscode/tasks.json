@@ -1,0 +1,64 @@
+{
+    "version": "2.0.0",
+    "options": { "cwd": "${workspaceFolder}/02_Firmware/F407_Wave_Reference" },
+    "tasks": [
+        {
+            "label": "编译采集固件",
+            "type": "process",
+            "command": "mingw32-make.exe",
+            "args": ["-j4", "APP=wave", "firmware"],
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["relative", "${workspaceFolder}/02_Firmware/F407_Wave_Reference"] },
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "编译 LED 测试",
+            "type": "process",
+            "command": "mingw32-make.exe",
+            "args": ["-j4", "APP=test_led", "firmware"],
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["relative", "${workspaceFolder}/02_Firmware/F407_Wave_Reference"] },
+            "group": "build"
+        },
+        {
+            "label": "检查 CubeProgrammer 安装",
+            "type": "process",
+            "command": "mingw32-make.exe",
+            "args": ["cube-check"],
+            "problemMatcher": []
+        },
+        {
+            "label": "列出 ST-LINK（CubeProgrammer）",
+            "type": "process",
+            "command": "mingw32-make.exe",
+            "args": ["list-probes"],
+            "problemMatcher": []
+        },
+        {
+            "label": "检测 ST-LINK 连接（CubeProgrammer）",
+            "type": "process",
+            "command": "mingw32-make.exe",
+            "args": ["probe"],
+            "problemMatcher": []
+        },
+        {
+            "label": "备份板上 Flash（CubeProgrammer）",
+            "type": "process",
+            "command": "mingw32-make.exe",
+            "args": ["backup"],
+            "problemMatcher": []
+        },
+        {
+            "label": "烧录 LED 测试（CubeProgrammer）",
+            "type": "process",
+            "command": "mingw32-make.exe",
+            "args": ["-j4", "APP=test_led", "flash"],
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["relative", "${workspaceFolder}/02_Firmware/F407_Wave_Reference"] }
+        },
+        {
+            "label": "烧录采集固件（CubeProgrammer）",
+            "type": "process",
+            "command": "mingw32-make.exe",
+            "args": ["-j4", "APP=wave", "flash"],
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["relative", "${workspaceFolder}/02_Firmware/F407_Wave_Reference"] }
+        }
+    ]
+}
