@@ -1,0 +1,2 @@
+# Preserve exact file bytes so SHA256SUMS.txt works on every checkout.
+* -text
