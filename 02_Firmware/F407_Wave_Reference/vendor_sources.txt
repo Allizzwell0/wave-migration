@@ -1,0 +1,55 @@
+# STM32CubeF4 v1.28.1 selected source files; git blob SHA-1 below. Original bytes retained.
+# Superproject: https://github.com/STMicroelectronics/STM32CubeF4/tree/v1.28.1
+# HAL gitlink: c2e1406d7ea4b73aa42b98ddeb75a8670b1a5a16; https://github.com/STMicroelectronics/stm32f4xx-hal-driver
+# Device gitlink: 5f41fb29d22773896c780052bf61e47fc924d524; https://github.com/STMicroelectronics/cmsis-device-f4
+# Core CMSIS headers: STM32CubeF4 v1.28.1 Drivers/CMSIS/Include.
+# Licenses: vendor_cube/LICENSE.md; component LICENSE.md (HAL/device), CMSIS/LICENSE.txt.
+# Relative to vendor_cube/. This is the subset used by this firmware, not a complete CubeF4 SDK.
+15208a55650c6b8085f9b4e42cc603736420b6cd  Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h
+1a8357cddbd649f1329a46269c69f8a307f54d13  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h
+1b925e7f6025c114add571064f562e1a9a83d9c7  LICENSE.md
+1df0d7d07496a0fad45f052e0ce8005d558b5b75  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h
+2112e747ce76591d7752f78099b12731b669d554  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h
+239d1495f664647de3578529463f38700f74d97b  Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
+33a5f002c8c1e878edce62149d954d302bac670e  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c
+39f19f2d1972d7f6d5aef33b4e22bf6146e32d8f  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c
+3b6213407ff9fccd8d0eb80cc3bfbc910e7c7887  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
+3bd40f77881f43f8ca92800ea4cde2167ff141ac  Drivers/CMSIS/Device/ST/STM32F4xx/Source/Templates/system_stm32f4xx.c
+3dbb47766e308c7d5718cde0883f734252f1d6f0  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c
+41f77d28f19b914a2d0dbabe22a66c90cfbd569e  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash.h
+4497de66751de1b60d419837e9e6e07fbda5ebf3  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c
+479c4f682608052abf9c99e8b71fb6bc2d8d15d7  Drivers/STM32F4xx_HAL_Driver/LICENSE.md
+4f2df22672cc31e1cb432e25d563802b9bda74cd  Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h
+561e9bbe87897aafcc9ab8f939f0c361d59a4ba5  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h
+57fd4d93a7a9fb16b00c2bc211fd72d9ef8c10b2  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h
+5bbe68ae4f770d48d68e2e8eb8c32efa8ac1a344  Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
+5ccde6489e2405b5b3a2347f01364fd831bec0db  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.c
+5e0b7cc6d7c2d0ac4e79d0cf235d69a78451ca5c  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h
+5f3d749ede93a4a3b41062f68451d9bf6a3fdcab  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
+5fa89db5dcc680dce56b5f44662dfb3077d8e6f6  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ex.h
+67bda4ef3c38dadc4471129d39eb4e870dc08fc7  Drivers/CMSIS/Include/cmsis_gcc.h
+76909305142c2c6f4875da2641891eabb4897096  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_cortex.h
+77f9c35b1604b87a849c93bac9f16b7aaad1213f  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.c
+7b3b20bbd4379c654d377bc7368b2d10b531d8c7  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c
+7ff3836b65bf12f5d0890c62d8ba0985add7fb8e  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h
+889f8fb9a76c3d7b28d254c092cd06a9fb8dadcb  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c
+8b4765f186efe577be5245b59c610056d3c54cbc  Drivers/CMSIS/Include/cmsis_version.h
+8dada3edaf50dbc082c9a125058f25def75e625a  Drivers/CMSIS/LICENSE.txt
+9858c741047d96466df0609c1bf88f0800b30ace  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma_ex.h
+a7273d5ed8d28f11fe4ca5c25e2406ee883eba07  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h
+adbf296f15a47a93e5058abddad6742bb4b9854d  Drivers/CMSIS/Include/cmsis_compiler.h
+b3ce9bbcbe5d2d910cce40692663b8f832fd7180  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c
+b4c229b209c494669ce05cdef1d4e62ad8c9079d  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_can.h
+c04d33a6d412a779addd906e750d5b5d6edb85bb  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c
+c3d2ba8e5aa0505f40e4694f94f61dd31b10a03c  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c
+cc5f27edff1e3fc4aef15162efb491720760ae9e  Drivers/CMSIS/Device/ST/STM32F4xx/Source/Templates/gcc/startup_stm32f407xx.s
+cf01e51475f3b08e022f7149b836bb1d85a4387e  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h
+d5978cca3e0c2515e7e2c4d87b5cd60423f45ed9  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c
+d9eedf81a64c381157c7cfff6f9acfb2309ddff5  Drivers/CMSIS/Include/mpu_armv7.h
+e09ee6d397e03c557ada56ae70f6757289e15d7f  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_conf_template.h
+e0d829b638a76e28b99b1d39eeaa7823e720b8d9  Drivers/CMSIS/Device/ST/STM32F4xx/LICENSE.md
+e21cd149256038244e709070864c347136d5af2a  Drivers/CMSIS/Include/core_cm4.h
+e6ce82fca7d5018d8f30049d0bba42387f44a422  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h
+f7eb847b3c1546bbe5b1c775e76f56dcd9cf9d84  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
+f919fea57ed6e23e86fa53afced9c7c005257038  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.c
+f99111633b2a6d7d7e71b6af353d82b30b2b9071  Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.c

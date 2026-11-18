@@ -1,0 +1,1 @@
+ARM Cortex-M4F C type/syntax checks PASS: 34 translation-unit/profile combinations, pinned real ST HAL/CMSIS; no object generation, GNU ARM linking, or physical board execution.

@@ -1,0 +1,1 @@
+R3 original frame_codec.py decoded and re-encoded identical bytes from the target C encoder for 1..5 simulated sensors. UART binary and CAN log produced identical CSV for the five-record example (S3 fault).

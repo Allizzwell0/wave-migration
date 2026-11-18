@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1350" viewBox="0 0 2400 1350" role="img" aria-labelledby="title desc">
+<title id="title">模块化水下压力阵列总体结构示意图</title>
+<desc id="desc">依据用户提供的波浪测量阵列_组会汇报.pptx及圆形R1结构绘制。每舱五个MS5837-02BA压力温度测点，分别通过软件I2C接入STM32分控。RS485多舱主干为优先评估方案，24V外供和本地3.3V降压为候选，图示为功能结构而非已完成的机械装配。</desc>
+<defs>
+ <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#773882"/></marker>
+ <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#B77924"/></marker>
+ <marker id="arr-small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#773882"/></marker>
+ <style>text{font-family:Arial,"Noto Sans CJK SC","Microsoft YaHei",sans-serif} path,rect,ellipse,circle{vector-effect:non-scaling-stroke}</style>
+</defs>
+<rect width="2400" height="1350" fill="white"/>
+<text x="80" y="90" font-size="58" font-weight="700" fill="#773882" text-anchor="start">模块化水下压力阵列总体结构</text>
+<text x="82" y="142" font-size="31" font-weight="400" fill="#66636D" text-anchor="start">圆形五测点单舱，多舱汇聚，统一时间与位置标识</text>
+<path d="M1840 108 L1900 108" fill="none" stroke="#773882" stroke-width="5"/>
+<text x="1918" y="119" font-size="29" font-weight="400" fill="#773882" text-anchor="start">数据与对时</text>
+<path d="M2150 108 L2210 108" fill="none" stroke="#B77924" stroke-width="5"/>
+<text x="2228" y="119" font-size="29" font-weight="400" fill="#B77924" text-anchor="start">供电</text>
+<path d="M80 174 L2320 174" fill="none" stroke="#C9C4CE" stroke-width="1.5"/>
+<text x="80" y="229" font-size="38" font-weight="700" fill="#25232A" text-anchor="start">水下圆形测量阵列</text>
+<text x="550" y="229" font-size="31" font-weight="400" fill="#66636D" text-anchor="start">每舱 5 个 MS5837-02BA 测点，测量压力与温度</text>
+<path d="M1780 282 H145" fill="none" stroke="#B77924" stroke-width="5" stroke-linejoin="round"/>
+<text x="810" y="263" font-size="29" font-weight="400" fill="#B77924" text-anchor="middle">供电干线</text>
+<path d="M145 282 V492 H169" fill="none" stroke="#B77924" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#arr-orange)"/>
+<circle cx="145" cy="282" r="6" fill="#B77924"/>
+<path d="M645 282 V492 H669" fill="none" stroke="#B77924" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#arr-orange)"/>
+<circle cx="645" cy="282" r="6" fill="#B77924"/>
+<path d="M1145 282 V492 H1169" fill="none" stroke="#B77924" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#arr-orange)"/>
+<circle cx="1145" cy="282" r="6" fill="#B77924"/>
+<rect x="1780" y="210" width="520" height="145" rx="3" fill="white" stroke="#B77924" stroke-width="3"/>
+<text x="2040" y="267" font-size="39" font-weight="700" fill="#B77924" text-anchor="middle">外部供电</text>
+<text x="2040" y="319" font-size="33" font-weight="400" fill="#25232A" text-anchor="middle">24 V（候选）</text>
+<path d="M510 492 H530 V715" fill="none" stroke="#773882" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="530" cy="715" r="6" fill="#773882"/>
+<path d="M1010 492 H1030 V715" fill="none" stroke="#773882" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="1030" cy="715" r="6" fill="#773882"/>
+<path d="M1510 492 H1530 V715" fill="none" stroke="#773882" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="1530" cy="715" r="6" fill="#773882"/>
+<path d="M145 715 H1690 V585 H1700" fill="none" stroke="#773882" stroke-width="5" stroke-linejoin="round"/>
+<path d="M1700 585 L1768 585" fill="none" stroke="#773882" stroke-width="3.2" marker-end="url(#arr-small)" marker-start="url(#arr-small)"/>
+<text x="870" y="768" font-size="36" font-weight="700" fill="#773882" text-anchor="middle">RS-485 多舱主干（优先评估）</text>
+<text x="870" y="814" font-size="29" font-weight="400" fill="#66636D" text-anchor="middle">数据上传 / 轮询与对时</text>
+<g aria-label="测量舱 1，圆形R1，五个压力温度测点">
+<path d="M180 450 L180 528 A160 68 0 0 0 500 528 L500 450 A160 68 0 0 1 180 450 Z" fill="#ECE8EF" stroke="#773882" stroke-width="3"/>
+<ellipse cx="340" cy="450" rx="160" ry="68" fill="#F6F1F8" stroke="#773882" stroke-width="3"/>
+<ellipse cx="340.00" cy="384.27" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="399.19" cy="389.27" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="449.37" cy="403.52" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="482.89" cy="424.84" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="494.67" cy="450.00" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="482.89" cy="475.16" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="449.37" cy="496.48" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="399.19" cy="510.73" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="340.00" cy="515.73" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="280.81" cy="510.73" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="230.63" cy="496.48" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="197.11" cy="475.16" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="185.33" cy="450.00" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="197.11" cy="424.84" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="230.63" cy="403.52" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="280.81" cy="389.27" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<path d="M328 386 L328 399 A12 5.8 0 0 0 352 399 L352 386 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="340" cy="386" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<path d="M442.12678195541844 421.24013328687766 L442.12678195541844 434.24013328687766 A12 5.8 0 0 0 466.12678195541844 434.24013328687766 L466.12678195541844 421.24013328687766 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="454.12678195541844" cy="421.24013328687766" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<path d="M398.5342302750968 478.25986671312234 L398.5342302750968 491.25986671312234 A12 5.8 0 0 0 422.5342302750968 491.25986671312234 L422.5342302750968 478.25986671312234 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="410.5342302750968" cy="478.25986671312234" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<path d="M257.4657697249032 478.25986671312234 L257.4657697249032 491.25986671312234 A12 5.8 0 0 0 281.4657697249032 491.25986671312234 L281.4657697249032 478.25986671312234 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="269.4657697249032" cy="478.25986671312234" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<path d="M213.87321804458156 421.24013328687766 L213.87321804458156 434.24013328687766 A12 5.8 0 0 0 237.87321804458156 434.24013328687766 L237.87321804458156 421.24013328687766 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="225.87321804458156" cy="421.24013328687766" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="180" cy="492" rx="8" ry="14" fill="white" stroke="#B77924" stroke-width="4"/>
+<ellipse cx="500" cy="492" rx="8" ry="14" fill="white" stroke="#773882" stroke-width="4"/>
+</g>
+<text x="340" y="641" font-size="37" font-weight="700" fill="#25232A" text-anchor="middle">测量舱 1</text>
+<g aria-label="测量舱 2，圆形R1，五个压力温度测点">
+<path d="M680 450 L680 528 A160 68 0 0 0 1000 528 L1000 450 A160 68 0 0 1 680 450 Z" fill="#ECE8EF" stroke="#773882" stroke-width="3"/>
+<ellipse cx="840" cy="450" rx="160" ry="68" fill="#F6F1F8" stroke="#773882" stroke-width="3"/>
+<ellipse cx="840.00" cy="384.27" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="899.19" cy="389.27" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="949.37" cy="403.52" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="982.89" cy="424.84" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="994.67" cy="450.00" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="982.89" cy="475.16" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="949.37" cy="496.48" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="899.19" cy="510.73" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="840.00" cy="515.73" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="780.81" cy="510.73" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="730.63" cy="496.48" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="697.11" cy="475.16" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="685.33" cy="450.00" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="697.11" cy="424.84" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="730.63" cy="403.52" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="780.81" cy="389.27" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<path d="M828 386 L828 399 A12 5.8 0 0 0 852 399 L852 386 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="840" cy="386" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<path d="M942.1267819554184 421.24013328687766 L942.1267819554184 434.24013328687766 A12 5.8 0 0 0 966.1267819554184 434.24013328687766 L966.1267819554184 421.24013328687766 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="954.1267819554184" cy="421.24013328687766" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<path d="M898.5342302750968 478.25986671312234 L898.5342302750968 491.25986671312234 A12 5.8 0 0 0 922.5342302750968 491.25986671312234 L922.5342302750968 478.25986671312234 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="910.5342302750968" cy="478.25986671312234" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<path d="M757.4657697249032 478.25986671312234 L757.4657697249032 491.25986671312234 A12 5.8 0 0 0 781.4657697249032 491.25986671312234 L781.4657697249032 478.25986671312234 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="769.4657697249032" cy="478.25986671312234" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<path d="M713.8732180445816 421.24013328687766 L713.8732180445816 434.24013328687766 A12 5.8 0 0 0 737.8732180445816 434.24013328687766 L737.8732180445816 421.24013328687766 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="725.8732180445816" cy="421.24013328687766" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="680" cy="492" rx="8" ry="14" fill="white" stroke="#B77924" stroke-width="4"/>
+<ellipse cx="1000" cy="492" rx="8" ry="14" fill="white" stroke="#773882" stroke-width="4"/>
+</g>
+<text x="840" y="641" font-size="37" font-weight="700" fill="#25232A" text-anchor="middle">测量舱 2</text>
+<g aria-label="测量舱 N，圆形R1，五个压力温度测点">
+<path d="M1180 450 L1180 528 A160 68 0 0 0 1500 528 L1500 450 A160 68 0 0 1 1180 450 Z" fill="#ECE8EF" stroke="#773882" stroke-width="3"/>
+<ellipse cx="1340" cy="450" rx="160" ry="68" fill="#F6F1F8" stroke="#773882" stroke-width="3"/>
+<ellipse cx="1340.00" cy="384.27" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1399.19" cy="389.27" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1449.37" cy="403.52" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1482.89" cy="424.84" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1494.67" cy="450.00" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1482.89" cy="475.16" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1449.37" cy="496.48" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1399.19" cy="510.73" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1340.00" cy="515.73" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1280.81" cy="510.73" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1230.63" cy="496.48" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1197.11" cy="475.16" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1185.33" cy="450.00" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1197.11" cy="424.84" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1230.63" cy="403.52" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<ellipse cx="1280.81" cy="389.27" rx="3.7" ry="1.8" fill="white" stroke="#9D92A5" stroke-width="1.1"/>
+<path d="M1328 386 L1328 399 A12 5.8 0 0 0 1352 399 L1352 386 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="1340" cy="386" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<path d="M1442.1267819554184 421.24013328687766 L1442.1267819554184 434.24013328687766 A12 5.8 0 0 0 1466.1267819554184 434.24013328687766 L1466.1267819554184 421.24013328687766 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="1454.1267819554184" cy="421.24013328687766" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<path d="M1398.534230275097 478.25986671312234 L1398.534230275097 491.25986671312234 A12 5.8 0 0 0 1422.534230275097 491.25986671312234 L1422.534230275097 478.25986671312234 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="1410.534230275097" cy="478.25986671312234" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<path d="M1257.4657697249033 478.25986671312234 L1257.4657697249033 491.25986671312234 A12 5.8 0 0 0 1281.4657697249033 491.25986671312234 L1281.4657697249033 478.25986671312234 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="1269.4657697249033" cy="478.25986671312234" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<path d="M1213.8732180445816 421.24013328687766 L1213.8732180445816 434.24013328687766 A12 5.8 0 0 0 1237.8732180445816 434.24013328687766 L1237.8732180445816 421.24013328687766 Z" fill="#D19B48" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="1225.8732180445816" cy="421.24013328687766" rx="12" ry="5.8" fill="#E5BC7A" stroke="#B77924" stroke-width="1.4"/>
+<ellipse cx="1180" cy="492" rx="8" ry="14" fill="white" stroke="#B77924" stroke-width="4"/>
+<ellipse cx="1500" cy="492" rx="8" ry="14" fill="white" stroke="#773882" stroke-width="4"/>
+</g>
+<text x="1340" y="641" font-size="37" font-weight="700" fill="#25232A" text-anchor="middle">测量舱 N</text>
+<text x="1100" y="449" font-size="51" font-weight="700" fill="#66636D" text-anchor="middle">…</text>
+<rect x="1780" y="421" width="520" height="294" rx="3" fill="white" stroke="#773882" stroke-width="3"/>
+<text x="2040" y="477" font-size="40" font-weight="700" fill="#773882" text-anchor="middle">主控 / 上位机</text>
+<text x="2040" y="520" font-size="29" font-weight="400" fill="#66636D" text-anchor="middle">岸上、池底或 ROV</text>
+<path d="M1810 545 L2270 545" fill="none" stroke="#C9C4CE" stroke-width="1.5"/>
+<text x="2040" y="599" font-size="34" font-weight="400" fill="#25232A" text-anchor="middle">时钟对齐、坐标配准</text>
+<text x="2040" y="654" font-size="34" font-weight="400" fill="#25232A" text-anchor="middle">数据记录与波面反演</text>
+<path d="M2040 715 L2040 760" fill="none" stroke="#773882" stroke-width="3" marker-end="url(#arr-small)"/>
+<rect x="1780" y="764" width="520" height="93" rx="3" fill="#F6F1F8" stroke="#773882" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="2040" y="798" font-size="25" font-weight="700" fill="#773882" text-anchor="middle">后续应用</text>
+<text x="2040" y="837" font-size="31" font-weight="400" fill="#25232A" text-anchor="middle">波浪预测与扰动控制研究</text>
+<text x="80" y="911" font-size="38" font-weight="700" fill="#25232A" text-anchor="start">单舱功能展开</text>
+<text x="2315" y="911" font-size="27" font-weight="400" fill="#66636D" text-anchor="end">功能连接示意，板卡与走线待试装</text>
+<rect x="80" y="938" width="2240" height="337" rx="3" fill="#FCFBFD" stroke="#C9C4CE" stroke-width="2" stroke-dasharray="9 8"/>
+<text x="128" y="993" font-size="32" font-weight="700" fill="#25232A" text-anchor="start">MS5837-02BA ×5</text>
+<text x="128" y="1030" font-size="27" font-weight="400" fill="#66636D" text-anchor="start">压力 / 温度</text>
+<text x="441" y="1032" font-size="29" font-weight="700" fill="#773882" text-anchor="middle">软件 I²C 分路采集</text>
+<text x="441" y="1064" font-size="26" font-weight="400" fill="#66636D" text-anchor="middle">总线独立性待确认</text>
+<circle cx="160" cy="1072" r="10" fill="#D19B48"/>
+<text x="190" y="1081" font-size="27" font-weight="400" fill="#25232A" text-anchor="start">S1</text>
+<path d="M245 1072 L637 1072" fill="none" stroke="#773882" stroke-width="2.2" marker-end="url(#arr-small)"/>
+<circle cx="160" cy="1112" r="10" fill="#D19B48"/>
+<text x="190" y="1121" font-size="27" font-weight="400" fill="#25232A" text-anchor="start">S2</text>
+<path d="M245 1112 L637 1112" fill="none" stroke="#773882" stroke-width="2.2" marker-end="url(#arr-small)"/>
+<circle cx="160" cy="1152" r="10" fill="#D19B48"/>
+<text x="190" y="1161" font-size="27" font-weight="400" fill="#25232A" text-anchor="start">S3</text>
+<path d="M245 1152 L637 1152" fill="none" stroke="#773882" stroke-width="2.2" marker-end="url(#arr-small)"/>
+<circle cx="160" cy="1192" r="10" fill="#D19B48"/>
+<text x="190" y="1201" font-size="27" font-weight="400" fill="#25232A" text-anchor="start">S4</text>
+<path d="M245 1192 L637 1192" fill="none" stroke="#773882" stroke-width="2.2" marker-end="url(#arr-small)"/>
+<circle cx="160" cy="1232" r="10" fill="#D19B48"/>
+<text x="190" y="1241" font-size="27" font-weight="400" fill="#25232A" text-anchor="start">S5</text>
+<path d="M245 1232 L637 1232" fill="none" stroke="#773882" stroke-width="2.2" marker-end="url(#arr-small)"/>
+<rect x="650" y="1048" width="550" height="198" rx="3" fill="white" stroke="#773882" stroke-width="2.5"/>
+<text x="925" y="1095" font-size="35" font-weight="700" fill="#773882" text-anchor="middle">STM32 分控测试板</text>
+<text x="925" y="1141" font-size="30" font-weight="400" fill="#25232A" text-anchor="middle">温补、编号、采集时间戳</text>
+<text x="925" y="1181" font-size="30" font-weight="400" fill="#25232A" text-anchor="middle">数据打包</text>
+<text x="925" y="1225" font-size="27" font-weight="400" fill="#66636D" text-anchor="middle">6 组接口，建议 5 用 1 备</text>
+<path d="M1208 1148 L1438 1148" fill="none" stroke="#773882" stroke-width="3.4" marker-end="url(#arr-small)" marker-start="url(#arr-small)"/>
+<text x="1322" y="1123" font-size="27" font-weight="400" fill="#66636D" text-anchor="middle">串口</text>
+<rect x="1450" y="1070" width="330" height="156" rx="3" fill="white" stroke="#773882" stroke-width="2.5"/>
+<text x="1615" y="1133" font-size="35" font-weight="700" fill="#773882" text-anchor="middle">上行收发器</text>
+<text x="1615" y="1184" font-size="30" font-weight="400" fill="#25232A" text-anchor="middle">与接口保护</text>
+<path d="M1788 1148 L1923 1148" fill="none" stroke="#773882" stroke-width="3.4" marker-end="url(#arr-small)" marker-start="url(#arr-small)"/>
+<circle cx="1960" cy="1148" r="18" fill="white" stroke="#773882" stroke-width="3"/>
+<text x="2000" y="1159" font-size="34" font-weight="700" fill="#773882" text-anchor="start">数据口</text>
+<text x="1935" y="1212" font-size="27" font-weight="400" fill="#66636D" text-anchor="start">接多舱主干</text>
+<circle cx="1320" cy="987" r="17" fill="white" stroke="#B77924" stroke-width="3"/>
+<text x="1280" y="1031" font-size="26" font-weight="400" fill="#B77924" text-anchor="start">供电口</text>
+<path d="M1343 987 L1440 987" fill="none" stroke="#B77924" stroke-width="3.5" marker-end="url(#arr-orange)"/>
+<rect x="1450" y="954" width="590" height="80" rx="3" fill="white" stroke="#B77924" stroke-width="2.5"/>
+<text x="1745" y="987" font-size="30" font-weight="700" fill="#B77924" text-anchor="middle">输入保护与本地降压</text>
+<text x="1745" y="1021" font-size="27" font-weight="400" fill="#25232A" text-anchor="middle">降至 3.3 V（候选）</text>
+<path d="M2046 994 L2112 994" fill="none" stroke="#B77924" stroke-width="3.5" marker-end="url(#arr-orange)"/>
+<text x="2130" y="984" font-size="28" font-weight="400" fill="#25232A" text-anchor="start">供舱内</text>
+<text x="2130" y="1021" font-size="28" font-weight="400" fill="#25232A" text-anchor="start">电子件</text>
+<text x="80" y="1320" font-size="31" font-weight="400" fill="#25232A" text-anchor="start">上行数据：压力 / 温度 ＋ 舱号 / 测点号 ＋ 采集时间戳</text>
+<text x="2320" y="1320" font-size="27" font-weight="400" fill="#66636D" text-anchor="end">圆形 R1 方案</text>
+</svg>

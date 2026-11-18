@@ -1,0 +1,12 @@
+Software I2C write 0x76 -> 0xEC, command 0x4A, ACK/STOP and timer wrap: PASS
+Software I2C scripted 24-bit read, ACK/NACK/STOP: PASS
+Address NACK propagated: PASS
+Stuck SCL times out with running clock: PASS
+Stuck SDA on start detected: PASS
+5 channels: completed in 45000 us with independent PROM, timer wrap and no early ADC reads
+CRC/NACK isolation: 3 healthy channels succeeded; 2 invalid; PASS
+F407 adapter syntax compiled with host-only HAL stubs; this step uses no target hardware.
+GPIO: IIC1 alone, five sockets, S3 reroute to IIC6, invalid routes rejected prior to GPIO, open-drain pre-release PASS
+UART/R3 bytes and CCITT CRC, 1..5 IDs, wrap offsets, fault clearing; CAN recovery rejects omission, reordered, wrong node, timeout and corrupt frames: PASS (5 sensors: 153 B / 26 fragments)
+UART TX queue: backpressure, TXE gating and exact byte order PASS
+CAN TX queue: one outstanding mailbox, ordered 26 fragments, TX failure and 10-ms timeout PASS
