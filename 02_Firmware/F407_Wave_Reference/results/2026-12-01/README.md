@@ -26,7 +26,19 @@
 
 [六路 USART1 固件 HEX](all-iic/firmware.hex) · [构建与协议说明](../../README_集成说明.md)
 
-已完成 Cortex-M4 固件链接和主机回归测试，覆盖六通道、故障恢复、六条记录的编解码和 CRC。上面的 151 帧来自 IIC4 单探头固件。六路配置的实板串口验收待接回设备。
+2026-12-01 17:30（主机本地时间）将六路固件烧录到同一块板，Flash 回读的 12,540 字节与编译产物逐字节一致。重新打开 CH340 的 `/dev/ttyUSB0`，15.068 s 内实收 26,923 字节。开头 73 字节来自打开串口时正在发送的帧尾；随后 150 个完整帧全部通过 CRC，序号 232–381 连续。板端相邻轮次间隔 99,999–100,001 µs。
+
+| 物理接口 | 帧内 ID | 有效样本 / 轮次 | 状态与测量 |
+| --- | --- | --- | --- |
+| IIC1、IIC2、IIC3 | 1、2、3 | 各 0 / 150 | `0x28`，总线读写失败 |
+| IIC4 | 4 | 150 / 150 | `0x23`，绝压 102.716–102.852 kPa，温度 28.590–28.698 °C |
+| IIC5、IIC6 | 5、6 | 各 0 / 150 | `0x28`，总线读写失败 |
+
+![六路模式下有效的 IIC4 深度计压力与温度曲线](all-iic/pressure-temperature.png)
+
+900 条接口记录中，IIC4 的平均绝压为 102.785 kPa，平均温度为 28.644 °C，其余五口的测量字段均为空。本次实物只在 IIC4 接了探头；故障隔离、重新连接后的自动恢复以及多路有效数据的编解码另有主机回归测试。
+
+[六路原始串口字节](all-iic/uart.bin) · [六路逐口 CSV](all-iic/readings.csv) · [六路压力与温度图](all-iic/pressure-temperature.png)
 
 ## 复现单探头数据与图
 
@@ -38,3 +50,5 @@ python3 host/wave_capture.py uart "$run/uart.bin" > /tmp/iic4-readings.csv
 cmp /tmp/iic4-readings.csv "$run/readings.csv"
 python3 host/plot_capture.py "$run/readings.csv" /tmp/iic4-pressure-temperature.png --title 'IIC4 sensor on USART1 · 10 Hz'
 ```
+
+六路测试可用相同的解码、绘图命令，将输入目录改为 `results/2026-12-01/all-iic`。
