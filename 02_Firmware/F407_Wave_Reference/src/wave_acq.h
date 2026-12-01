@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "ms5837_30ba_math.h"
-#define WAVE_MAX_SENSORS 5
+#define WAVE_MAX_SENSORS 6
 #define WAVE_D1_VALID 0x01u
 #define WAVE_D2_VALID 0x02u
 #define WAVE_IO_ERROR 0x08u
@@ -39,4 +39,6 @@ int wave_start_round(wave_acq *w);
 bool wave_round_done(const wave_acq *w);
 /* After consuming a completed round, return READY channels to their idle state. */
 int wave_consume_round(wave_acq *w);
+/* Between rounds, restart failed ports from reset and reread their calibration. */
+void wave_retry_faults(wave_acq *w);
 #endif

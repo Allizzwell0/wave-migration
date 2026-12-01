@@ -4,11 +4,22 @@
 void SysTick_Handler(void){HAL_IncTick();}
 static TIM_HandleTypeDef timer;
 static f407_board board;
-const wave_route bench_routes[WAVE_ACTIVE]={{1,1}
-#if WAVE_ACTIVE == 5
- ,{2,2},{3,3},{4,4},{5,5}
+#if WAVE_ACTIVE == 1
+#ifndef WAVE_SINGLE_SOCKET
+#define WAVE_SINGLE_SOCKET 1
 #endif
+_Static_assert(WAVE_SINGLE_SOCKET >= 1 && WAVE_SINGLE_SOCKET <= WAVE_SOCKET_COUNT,
+               "Single-sensor socket must be in range 1..6");
+const wave_route bench_routes[1] = {{1, WAVE_SINGLE_SOCKET}};
+#elif WAVE_ACTIVE == 5
+const wave_route bench_routes[5] = {{1,1}, {2,2}, {3,3}, {4,4}, {5,5}};
+#else
+const wave_route bench_routes[WAVE_ACTIVE] = {
+#define WAVE_SOCKET(id, scl_port, scl_bit, sda_port, sda_bit) {id, id},
+#include "board_iic.def"
+#undef WAVE_SOCKET
 };
+#endif
 typedef struct {uint8_t id,socket,status;uint32_t d1,d2;int32_t pa,milli_c;} bench_sample;
 volatile struct {int32_t state;uint32_t rounds,seq,skipped_slots,link_busy,encode_errors;uint64_t round_us;bench_sample sample[WAVE_ACTIVE];} bench_debug;
 static uint8_t frame[WAVE_FRAME_MAX],ids[WAVE_ACTIVE];
@@ -20,6 +31,9 @@ int main(void){
     if(f407_board_start(&board,&timer,bench_routes,WAVE_ACTIVE)!=0)halt(-300);
     for(unsigned i=0;i<WAVE_ACTIVE;i++)ids[i]=bench_routes[i].sensor_id;
     uint32_t previous=__HAL_TIM_GET_COUNTER(&timer);uint64_t current=previous,next=current,round_us=0;
+#if WAVE_ACTIVE == 6
+    uint64_t next_retry = current + 1000000u;
+#endif
     bench_debug.state=1; /* scheduler running; per-channel flags decide validity */
     for(;;){
         uint32_t now=__HAL_TIM_GET_COUNTER(&timer);current+=(uint32_t)(now-previous);previous=now;
@@ -34,6 +48,12 @@ int main(void){
             }
             bench_debug.round_us=round_us;bench_debug.seq=board.wave.sequence;bench_debug.rounds++;
             (void)wave_consume_round(&board.wave);
+#if WAVE_ACTIVE == 6
+            if(current >= next_retry){
+                wave_retry_faults(&board.wave);
+                next_retry = current + 1000000u;
+            }
+#endif
         }
         if(!board.wave.active&&wave_init_done(&board.wave)&&current>=next){
             uint64_t missed=(current-next)/WAVE_PERIOD_US;bench_debug.skipped_slots+=(uint32_t)missed;

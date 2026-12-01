@@ -80,3 +80,10 @@ int wave_consume_round(wave_acq *w){
     for(uint8_t i=0;i<w->count;i++)if(w->channel[i].state==CH_DONE)w->channel[i].state=CH_READY;
     w->active=false;return 0;
 }
+void wave_retry_faults(wave_acq *w){
+    if(!w || w->active) return;
+    for(uint8_t i=0; i<w->count; i++){
+        if(w->channel[i].state == CH_FAULT)
+            w->channel[i] = (wave_channel){.state = CH_RESET};
+    }
+}

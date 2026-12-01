@@ -2,7 +2,7 @@
 #define F407_WAVE_BOARD_H
 #include "f407_hal_adapter.h"
 #define WAVE_SOCKET_COUNT 6u
-/* Spatial ID (1..5) is independent of physical connector (1..6). */
+/* Sensor ID and connector are independent. The full-board profile uses ID = socket. */
 typedef struct { uint8_t sensor_id, socket; } wave_route;
 typedef struct {
     wave_acq wave;

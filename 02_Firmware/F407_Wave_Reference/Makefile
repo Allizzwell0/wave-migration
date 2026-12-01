@@ -3,6 +3,7 @@
 .DELETE_ON_ERROR:
 APP ?= wave
 ACTIVE ?= 1
+SOCKET ?= 1
 LINK ?= 0
 NODE ?= 1
 PERIOD_US ?= 100000
@@ -42,6 +43,12 @@ HAL := $(D)/STM32F4xx_HAL_Driver
 DEVICE := $(D)/CMSIS/Device/ST/STM32F4xx
 ifeq ($(APP),wave)
 B := build/n$(ACTIVE)-l$(LINK)-id$(NODE)-p$(PERIOD_US)
+ifeq ($(ACTIVE),1)
+SOCKET_FLAG := -DWAVE_SINGLE_SOCKET=$(SOCKET)
+ifneq ($(SOCKET),1)
+B := $(B)-s$(SOCKET)
+endif
+endif
 CFILES := soft_i2c wave_acq ms5837_30ba_math f407_hal_adapter f407_wave_board wave_wire main bench_clock bench_link system_stm32f4xx
 HALFILES := stm32f4xx_hal stm32f4xx_hal_cortex stm32f4xx_hal_rcc stm32f4xx_hal_rcc_ex stm32f4xx_hal_gpio stm32f4xx_hal_tim stm32f4xx_hal_tim_ex stm32f4xx_hal_dma stm32f4xx_hal_pwr stm32f4xx_hal_pwr_ex stm32f4xx_hal_flash stm32f4xx_hal_flash_ex stm32f4xx_hal_uart stm32f4xx_hal_can
 else ifeq ($(APP),test_led)
@@ -55,6 +62,7 @@ IMAGE := $(B)/$(APP)
 OBJECTS := $(addprefix $(B)/,$(addsuffix .o,$(CFILES) $(HALFILES) startup_stm32f407xx))
 CORE := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
 CPPFLAGS := -DUSE_HAL_DRIVER -DSTM32F407xx -DHSE_VALUE=8000000U -DWAVE_ACTIVE=$(ACTIVE) -DWAVE_LINK=$(LINK) -DWAVE_NODE=$(NODE) -DWAVE_PERIOD_US=$(PERIOD_US)U -I$(B) -Isrc -Itarget -I$(HAL)/Inc -I$(HAL)/Inc/Legacy -I$(DEVICE)/Include -I$(D)/CMSIS/Include -I$(D)/CMSIS/Core/Include
+CPPFLAGS += $(SOCKET_FLAG)
 CFLAGS := $(CORE) -std=gnu11 -Os -g3 -fdata-sections -ffunction-sections -Wall -Wextra -MMD -MP
 # ST supplies Reset_Handler. Keep GCC's C runtime init/fini support, omit newlib's crt0.
 LDFLAGS := $(CORE) -nostartfiles --specs=nano.specs --specs=nosys.specs -Ttarget/STM32F407VG_flash.ld -Wl,--gc-sections

@@ -14,7 +14,7 @@
 #ifndef WAVE_PERIOD_US
 #define WAVE_PERIOD_US 100000u
 #endif
-#if (WAVE_ACTIVE != 1 && WAVE_ACTIVE != 5) || WAVE_LINK < 0 || WAVE_LINK > 2 || WAVE_NODE < 1 || WAVE_NODE > 127 || WAVE_PERIOD_US < 50000 || WAVE_PERIOD_US > 1000000
+#if (WAVE_ACTIVE != 1 && WAVE_ACTIVE != 5 && WAVE_ACTIVE != 6) || WAVE_LINK < 0 || WAVE_LINK > 2 || WAVE_NODE < 1 || WAVE_NODE > 127 || WAVE_PERIOD_US < 50000 || WAVE_PERIOD_US > 1000000
 #error Invalid bench profile
 #endif
 int bench_clock_and_timer(TIM_HandleTypeDef *tim);

@@ -11,6 +11,21 @@
             "group": { "kind": "build", "isDefault": true }
         },
         {
+            "label": "编译六路自动巡检（USART1）",
+            "type": "process",
+            "command": "mingw32-make.exe",
+            "args": ["-j4", "ACTIVE=6", "LINK=1", "firmware"],
+            "problemMatcher": "$gcc",
+            "group": "build"
+        },
+        {
+            "label": "烧录六路自动巡检（USART1）",
+            "type": "process",
+            "command": "mingw32-make.exe",
+            "args": ["-j4", "ACTIVE=6", "LINK=1", "flash"],
+            "problemMatcher": "$gcc"
+        },
+        {
             "label": "编译 LED 测试",
             "type": "process",
             "command": "mingw32-make.exe",

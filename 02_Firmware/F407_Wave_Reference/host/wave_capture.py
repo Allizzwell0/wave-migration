@@ -6,13 +6,16 @@ CAN input: `candump -L can0`; a live SocketCAN device and pyserial are not requi
 import argparse,binascii,csv,re,struct,sys
 from pathlib import Path
 HEADER=struct.Struct('<2sBBHHIQ'); REC=struct.Struct('<BBiiIIii'); MAGIC=b'\xa5\x5a'
+MAX_SENSORS = 6
+PAYLOAD_LENGTHS = {1 + REC.size * count for count in range(1, MAX_SENSORS + 1)}
+MAX_FRAME = HEADER.size + max(PAYLOAD_LENGTHS) + 2
 def decode(b):
     if len(b)<23: raise ValueError('short')
     magic,v,t,n,node,seq,us=HEADER.unpack_from(b); count=b[20]
-    if (magic,v,t)!=(MAGIC,1,1) or not 1<=count<=5 or n!=1+REC.size*count or len(b)!=22+n: raise ValueError('length/header')
+    if (magic,v,t)!=(MAGIC,1,1) or not 1<=count<=MAX_SENSORS or n!=1+REC.size*count or len(b)!=22+n: raise ValueError('length/header')
     if binascii.crc_hqx(b[2:-2],0xffff)!=int.from_bytes(b[-2:],'little'): raise ValueError('CRC')
     rr=[REC.unpack_from(b,21+26*i) for i in range(count)]
-    if len({r[0] for r in rr})!=count or any(not 1<=r[0]<=5 or r[4]>0xffffff or r[5]>0xffffff for r in rr):raise ValueError('record')
+    if len({r[0] for r in rr})!=count or any(not 1<=r[0]<=MAX_SENSORS or r[4]>0xffffff or r[5]>0xffffff for r in rr):raise ValueError('record')
     return node,seq,us,rr
 def uart_frames(data):
     start=0
@@ -21,7 +24,7 @@ def uart_frames(data):
         if pos<0 or len(data)-pos<21:return
         n=int.from_bytes(data[pos+4:pos+6],'little'); end=pos+n+22
         start=pos+1
-        if end>len(data) or n not in (27,53,79,105,131):continue
+        if end>len(data) or n not in PAYLOAD_LENGTHS:continue
         try: item=decode(data[pos:end])
         except ValueError: continue
         yield item; start=end
@@ -38,7 +41,7 @@ class Reassembler:
         state=self.part.get(addr)
         if not state or state[0]!=tag or state[1]!=idx or not 0<=when-state[2]<=.25 or (not last and len(d)!=8):reject();return None
         buf=state[3];buf.extend(d[2:]);
-        if len(buf)>153:reject();return None
+        if len(buf)>MAX_FRAME:reject();return None
         if last:
             self.part.pop(addr)
             try: item=decode(buf)

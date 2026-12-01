@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as d:
     (tmp/'limits.h').write_text('#define CHAR_BIT __CHAR_BIT__\n')
     generic=subprocess.check_output(['gcc','-print-file-name=include'],text=True).strip();base=['-target','arm-none-eabihf','-mcpu=cortex-m4','-mthumb','-mfpu=fpv4-sp-d16','-mfloat-abi=hard','-std=gnu11','-ffreestanding','-nostdinc','-isystem',generic,'-DUSE_HAL_DRIVER','-DSTM32F407xx','-D__UINT32_C(x)=x##U','-DHSE_VALUE=8000000U','-I'+d,'-Isrc','-Itarget','-I'+str(hal/'Inc'),'-I'+str(hal/'Inc/Legacy'),'-I'+str(dev/'Include'),'-I'+str(cms/'Include')]
     tasks=[(p,[]) for p in list(Path('src').glob('*.c'))+list((hal/'Src').glob('*.c'))+[dev/'Source/Templates/system_stm32f4xx.c',Path('target/bench_clock.c')]]
-    for n in (1,5):
+    for n in (1,5,6):
         for mode in (0,1,2):
             for file in ('target/main.c','target/bench_link.c'):tasks.append((Path(file),['-DWAVE_ACTIVE='+str(n),'-DWAVE_LINK='+str(mode)]))
     err=0

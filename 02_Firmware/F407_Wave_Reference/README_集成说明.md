@@ -10,6 +10,8 @@ Windows 用户从仓库根目录打开 VS Code 编译采集固件和独立的 PB
 
 ```sh
 make ACTIVE=1 LINK=0
+make ACTIVE=1 SOCKET=4 LINK=1    # 单探头接 IIC4，测点 ID 1，经 USART1 发送
+make ACTIVE=6 LINK=1             # 自动探测全部六个插座，测点 ID 与物理口号一致
 make ACTIVE=5 LINK=1
 make ACTIVE=5 LINK=2 NODE=1
 # 仅在实测时序有裕量后改为每轮 50 ms
@@ -19,6 +21,12 @@ make ACTIVE=5 LINK=2 NODE=1 PERIOD_US=50000
 `LINK=0/1/2` 依次为仅 SWD、USART1 发送、CAN1 发送；`WAVE_NODE` 构建参数名为 `NODE`，取 1–127；默认 1。默认 `PERIOD_US=100000`。首个命令生成 `build/n1-l0-id1-p100000/wave.elf` 及同目录的 `wave.hex`、`wave.bin`、`wave.map`。每种配置独立目录。CubeProgrammer GUI 优先打开 HEX；BIN 的下载地址必须是 **0x08000000**。`make flash` 调用 CubeProgrammer CLI 编译、通过 ST-LINK/SWD 写入、校验并复位；`make flash-preview` 只编译和打印命令。`make cube-check` 检查 CLI 路径，`make test-programmer` 运行无需硬件的脚本回归测试。可用环境变量 `CUBE_PROGRAMMER` 指向 CLI 可执行文件；Windows 用 `mingw32-make`，其他平台将 CLI 加入 PATH 或指定路径。链接起点为 **0x08000000**，主 SRAM 128 KiB，不用 CCM。目标若有供应商 bootloader，需先确认应用偏移、向量表、备份与启动方式，不要直接覆盖。
 
 现有 CubeIDE 工程也可仅集成 `src/` 并参考 `target/`：TIM2 用作 32 位 1 MHz 时基，SysTick 供 HAL。不要与原工程的 `main()`、`SysTick_Handler()` 或占用 TIM2 的 HAL 时基重复定义。板级上电初始条件、GPIO 上拉、SWD 接线和传感器型号须从实物核对。
+
+### 六路自动巡检
+
+`ACTIVE=6 LINK=1` 生成 `build/n6-l1-id1-p100000/wave.hex`。上电后依次在六路独立的软件 I²C 总线上访问 MS5837-30BA 的地址 `0x76`，读取并校验各自的 PROM。每个 100 ms 采样周期经 USART1 发出一个 179 字节的二进制帧，其中包含按 IIC1–IIC6 排列的六条记录。各口独立采样，空口或异常口仍占用自己的编号，每秒左右重新探测一次。换口后测点 ID 随物理接口变化。原有单点和五点配置保留原测点映射和故障处理。
+
+用本目录的 `python3 host/wave_capture.py uart raw.bin > readings.csv` 解码。六路模式下，`sensor_id` 即物理口号，`valid=1` 时使用 `pressure_Pa`（绝压）与 `temperature_mC`（毫摄氏度）。总线错误位为 `0x08`，PROM 校验错误位为 `0x10`，失效记录的 CSV 测量字段留空。旧版解码器最多接受五条记录，接收六路帧时需使用本次更新的解码器。绘图命令为 `python3 host/plot_capture.py readings.csv pressure-temperature.png`，需要 Matplotlib。
 
 ## 2　代码、测点与时基
 
@@ -35,7 +43,7 @@ make ACTIVE=5 LINK=2 NODE=1 PERIOD_US=50000
 
 第一次在 SWD 观察 `bench_debug.state`（1：调度已运行，不代表探头一定正常），`bench_debug.sample[0]` 的 `status/d1/d2/pa/milli_c`、`bench_debug.seq` 及 `board.wave.channel[0].prom`。状态为负表示启动失败：−1 HAL；−101 至 −105 对应 HSE/PLL、时钟切换、频率核对、定时器、计数递增检查；−200 是所选上行初始化，−300 是板级通道配置。`bench_debug.link_busy` 记录发送队列已占用而丢弃的整包；`bench_link_faults` 记录 CAN 发送错误或超时。先确认两项有效位都为 1 且无错误位，再使用绝压与温度。
 
-两个转换时间戳是该通道命令事务完成相对本轮起点的偏移，**不是**传感器转换中点。32 位微秒计时在主循环内延展至 64 位；前提是两次轮询间隔小于一次完整回绕（约 71.6 min）。复位会从头计时，未实现板间同步，`UNSYNCED` 保留。软件时序和最坏延迟必须在板上量；更换探头/故障恢复目前需重新初始化，运行中不自动修复硬件故障。
+两个转换时间戳是该通道命令事务完成相对本轮起点的偏移，**不是**传感器转换中点。32 位微秒计时在主循环内延展至 64 位；前提是两次轮询间隔小于一次完整回绕（约 71.6 min）。复位会从头计时，未实现板间同步，`UNSYNCED` 保留。软件时序和最坏延迟必须在板上量；单点和五点配置更换故障探头后需重新初始化；六路巡检配置会重新探测故障口。
 
 ## 3　收数和验收
 
