@@ -109,4 +109,7 @@ test-programmer:
 	$(PYTHON) -B tests/test_cube_programmer.py
 test:
 	sh tests/run_tests.sh
+.PHONY: test-wave-process
+test-wave-process:
+	$(PYTHON) -B tests/test_wave_process.py
 -include $(OBJECTS:.o=.d)

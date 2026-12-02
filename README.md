@@ -1,5 +1,7 @@
 # STM32F407VGT6 板卡 · VS Code 编译 + STM32CubeProgrammer 烧录
 
+在主机上可以从 USART1 实时计算动压、相对水头和短时预测，配合水池参数与五点坐标估计波高和局部波面。可直接使用已烧录的六路固件。[运行与校准说明](02_Firmware/F407_Wave_Reference/docs/Depth_Waves.md) · [室温噪声与合成波验证](02_Firmware/F407_Wave_Reference/results/2026-12-02/README.md)
+
 **六路深度计巡检**可在固件目录执行 `make ACTIVE=6 LINK=1`（Windows 使用 `mingw32-make`）。设备从 USART1_TX（PA9，115200 8N1）以 10 Hz 发送六个接口的采样结果。测点 ID 与 IIC1–IIC6 的物理口号一致。实板数据、压力与温度曲线及可直接烧录的 HEX 见[台架测试记录](02_Firmware/F407_Wave_Reference/results/2026-12-01/README.md)。
 
 在本机用 VS Code 打开整个 `D:\wave` 文件夹，修改代码并编译，再用 **STM32CubeProgrammer** 打开生成的 HEX 烧录。CubeProgrammer 负责下载、校验和复位，C 源码仍由 Arm GCC 编译。第一次接板先使用独立红灯测试，空板即可核对供电、SWD 下载和程序启动。

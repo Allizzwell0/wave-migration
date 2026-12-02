@@ -24,6 +24,8 @@ make ACTIVE=5 LINK=2 NODE=1 PERIOD_US=50000
 
 ### 六路自动巡检
 
+主机可直接从同一 USART1 输出相对动压、参考浸深和带限波高；提供水池参数及接线坐标后可拟合五点局部波面。操作步骤见[深度、预测与阵列波面](docs/Depth_Waves.md)。
+
 `ACTIVE=6 LINK=1` 生成 `build/n6-l1-id1-p100000/wave.hex`。上电后依次在六路独立的软件 I²C 总线上访问 MS5837-30BA 的地址 `0x76`，读取并校验各自的 PROM。每个 100 ms 采样周期经 USART1 发出一个 179 字节的二进制帧，其中包含按 IIC1–IIC6 排列的六条记录。各口独立采样，空口或异常口仍占用自己的编号，每秒左右重新探测一次。换口后测点 ID 随物理接口变化。原有单点和五点配置保留原测点映射和故障处理。
 
 用本目录的 `python3 host/wave_capture.py uart raw.bin > readings.csv` 解码。六路模式下，`sensor_id` 即物理口号，`valid=1` 时使用 `pressure_Pa`（绝压）与 `temperature_mC`（毫摄氏度）。总线错误位为 `0x08`，PROM 校验错误位为 `0x10`，失效记录的 CSV 测量字段留空。旧版解码器最多接受五条记录，接收六路帧时需使用本次更新的解码器。绘图命令为 `python3 host/plot_capture.py readings.csv pressure-temperature.png`，需要 Matplotlib。
